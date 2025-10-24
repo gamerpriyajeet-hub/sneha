@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Bachi 🎂</title>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(180deg, #fff6fb 0%, #ffe6f3 100%);
+            font-family: "Patrick Hand", cursive;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            animation: bgShift 10s infinite alternate;
+        }
+
+        @keyframes bgShift {
+            0% {
+                background: linear-gradient(180deg, #fff6fb, #ffe6f3);
+            }
+
+            50% {
+                background: linear-gradient(180deg, #ffe6f3, #ffd1e6);
+            }
+
+            100% {
+                background: linear-gradient(180deg, #fff6fb, #ffe6f3);
+            }
+        }
+
+        h1 {
+            color: #ff4b9e;
+            font-size: 2rem;
+            margin-bottom: 0;
+        }
+
+        p {
+            margin-top: 0;
+            color: #944e70;
+        }
+
+        .cake {
+            width: 200px;
+            height: 150px;
+            border-radius: 20px;
+            background: linear-gradient(#ffbcd6, #ff8cc0);
+            position: relative;
+            margin-top: 40px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+            transition: transform .3s ease;
+        }
+
+        .cake::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: linear-gradient(#fff, #ffe7f2);
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        .candle {
+            position: absolute;
+            top: -25px;
+            left: calc(50% - 5px);
+            width: 10px;
+            height: 25px;
+            background: #fffbe8;
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(255, 165, 0, 0.8);
+        }
+
+        .flame {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fffac0 0 20%, #ff9f2b 60%);
+            position: absolute;
+            top: -12px;
+            left: -1px;
+            animation: flicker .9s infinite;
+            filter: drop-shadow(0 0 10px orange);
+        }
+
+        @keyframes flicker {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .cut-line {
+            position: absolute;
+            top: 60%;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #fff;
+            transform: scaleX(0);
+            transition: transform .3s ease;
+        }
+
+        .cake.cut .cut-line {
+            transform: scaleX(1);
+        }
+
+        #popText {
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            background: #fff;
+            color: #ff4b9e;
+            padding: 10px 20px;
+            border-radius: 14px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            transition: transform .4s ease, opacity .4s ease;
+            opacity: 0;
+            font-size: 1.4rem;
+        }
+
+        .cake.showText #popText {
+            transform: translateX(-50%) scale(1);
+            opacity: 1;
+        }
+
+        /* modals */
+        .modal,
+        .note {
+            display: none;
+            position: fixed;
+            inset: 0;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .modal.show,
+        .note.show {
+            display: flex;
+        }
+
+        .modal-content,
+        .note-content {
+            background: #fffdf8 url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        button {
+            font-family: "Patrick Hand";
+            padding: 8px 18px;
+            font-size: 1rem;
+            margin: 8px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .yes {
+            background: #ff7ab6;
+            color: #fff;
+        }
+
+        .no {
+            background: #ffe7f2;
+            color: #ff4b9e;
+        }
+
+        .note-content {
+            max-width: 600px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #finalNote {
+            margin-top: 20px;
+            opacity: 0;
+            font-size: 1.3rem;
+            color: #ff4b9e;
+            transition: opacity 1.5s ease;
+        }
+
+        /* hearts */
+        #hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 1.5rem;
+            color: #ff6fa9;
+            animation: floatUp 5s ease-in infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-120vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* popup message */
+        #popupMsg {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #fff0fa;
+            color: #ff2b8c;
+            padding: 20px 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(255, 100, 180, 0.4);
+            font-size: 1.5rem;
+            z-index: 20;
+            animation: popUp 0.6s ease;
+        }
+
+        @keyframes popUp {
+            0% {
+                transform: translate(-50%, -50%) scale(0.8);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎉 Happy Birthday Bachi! 🎉</h1>
+    <p>Click the cake to cut it 🍰</p>
+
+    <div class="cake" id="cake">
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+        <div id="popText">🎈 Happy Birthday Bachi! 🎈</div>
+        <div class="cut-line"></div>
+    </div>
+
+    <div id="hearts"></div>
+
+    <!-- Ask Modal -->
+    <div class="modal" id="askModal">
+        <div class="modal-content">
+            <h2>Would you like to read a letter? 💌</h2>
+            <button class="yes" id="yesBtn">Yes</button>
+            <button class="no" id="noBtn">No</button>
+        </div>
+    </div>
+
+    <!-- Note -->
+    <div class="note" id="noteModal">
+        <div class="note-content">
+            <p id="noteText" style="white-space:pre-wrap;text-align:left;color:#5c2b3a;font-size:1.1rem;"></p>
+            <div id="finalNote">🎂 You deserve the best day ever, Sneha! 💗</div>
+            <button class="no" id="closeNote">Close</button>
+        </div>
+    </div>
+
+    <!-- Final Popup -->
+    <div id="popupMsg">😜 Akhon mukhe neh!</div>
+
+    <!-- Background Music -->
+    <audio id="music">
+        <source
+            src="https://cdn.pixabay.com/download/audio/2021/09/27/audio_9c63d55b8a.mp3?filename=happy-birthday-to-you-piano-version-9822.mp3"
+            type="audio/mpeg">
+    </audio>
+
+    <script>
+        const cake = document.getElementById('cake');
+        const askModal = document.getElementById('askModal');
+        const noteModal = document.getElementById('noteModal');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const noteText = document.getElementById('noteText');
+        const closeNote = document.getElementById('closeNote');
+        const heartsContainer = document.getElementById('hearts');
+        const finalNote = document.getElementById('finalNote');
+        const music = document.getElementById('music');
+        const popupMsg = document.getElementById('popupMsg');
+
+        const msg = `🙆🏻A very happy birthday to you bachi ladki 💀. Asahi bakchodi karte reh or gussa dilate reh mereko. 
+Thnx for being so loving and caring as sister alag baat ha ajkal bhao nhi deti 😔 koi na.
+Gonna try to make your day a great one 🙆🏻 today.
+Again a very happy birthday and Asahi kush rehne 💀 or rona maan kiya hum tere sath humesha ha 💀.
+
+Chatgpt chapa hua ha mana nhi likha hu trust me 🙆🏻`;
+
+        cake.addEventListener('click', () => {
+            cake.classList.add('cut');
+            setTimeout(() => cake.classList.add('showText'), 400);
+            setTimeout(() => { askModal.classList.add('show'); }, 1600);
+        });
+
+        yesBtn.onclick = () => {
+            askModal.classList.remove('show');
+            noteText.textContent = "";
+            noteModal.classList.add('show');
+            typeText(msg);
+            makeHearts();
+            music.play().catch(() => { }); // plays music only after Yes (allowed)
+        };
+
+        noBtn.onclick = () => { askModal.classList.remove('show'); };
+
+        closeNote.onclick = () => {
+            noteModal.classList.remove('show');
+            heartsContainer.innerHTML = '';
+            music.pause();
+            music.currentTime = 0;
+            showPopup();
+        };
+
+        function typeText(text) {
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    noteText.textContent += text[i++];
+                    setTimeout(type, 40);
+                } else {
+                    setTimeout(() => finalNote.style.opacity = 1, 800);
+                }
+            } type();
+        }
+
+        /* floating hearts */
+        function makeHearts() {
+            const heartSymbols = ['💗', '💖', '💘', '💝', '💞', '💕'];
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                heartsContainer.appendChild(heart);
+                setTimeout(() => heart.remove(), 6000);
+            }, 500);
+        }
+
+        /* popup message */
+        function showPopup() {
+            popupMsg.style.display = 'block';
+            setTimeout(() => { popupMsg.style.display = 'none'; }, 3000);
+        }
+    </script>
+</body>
+
+</html>
